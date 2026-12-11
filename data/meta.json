@@ -1,0 +1,5 @@
+{
+  "status": "not generated yet: run npm run data:fetch && npm run data:build",
+  "stations": 0,
+  "links": 0
+}

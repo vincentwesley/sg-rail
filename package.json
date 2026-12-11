@@ -1,0 +1,68 @@
+{
+  "name": "sg-rail",
+  "version": "0.1.0",
+  "description": "Singapore's MRT and LRT network as typed data: stations with codes, lines, coordinates and opening dates, links with estimated travel times, and helpers for shortest route, stops between stations and nearest station.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Vin, Vin's Atelier (https://vwesley.dev)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vincentwesley/sg-rail.git"
+  },
+  "homepage": "https://github.com/vincentwesley/sg-rail#readme",
+  "bugs": "https://github.com/vincentwesley/sg-rail/issues",
+  "keywords": [
+    "singapore",
+    "mrt",
+    "lrt",
+    "rail",
+    "transit",
+    "stations",
+    "geojson",
+    "routing"
+  ],
+  "engines": {
+    "node": ">=20.10"
+  },
+  "sideEffects": false,
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./data/*": "./data/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src/*.js",
+    "dist/src/*.d.ts",
+    "dist/data",
+    "data/*.json",
+    "data/*.geojson",
+    "data/LICENSE.md",
+    "NOTICE.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "data:fetch": "node scripts/fetch-wikidata.mjs",
+    "data:build": "npm run build && node scripts/build-data.mjs && npm run build",
+    "data:validate": "npm run build && node scripts/validate-data.mjs",
+    "check:lta": "npm run build && node scripts/check-lta.mjs",
+    "prepublishOnly": "npm run check && npm run build && node scripts/validate-data.mjs --require-data"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.2",
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

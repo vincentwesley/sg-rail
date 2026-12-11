@@ -12,3 +12,19 @@ Vin's first priority is that this project never gets him into security or legal 
 - **Dependencies and CI:** prefer small, well-maintained, widely used packages; keep them patched (`npm audit`, `cargo audit`, Dependabot). Pin GitHub Actions to commit SHAs with least-privilege `permissions:` and never use `pull_request_target`. Extensions request the narrowest permissions that work.
 - **When unsure:** don't guess on anything risky. Add it to `docs/next-session.md` under "Waiting on Vin" with what could go wrong and what you recommend, and carry on with the safe parts.
 - **Design:** the shared palette, fonts and starter styles (`vincentwesley/house`) are a reference, not a rule. Adapt or drop fonts, colours and layout when another choice serves this project better; keep accessibility (contrast, reduced motion, keyboard use) either way.
+
+## This project
+sg-rail: Singapore's MRT/LRT network as a typed npm package plus JSON/GeoJSON. Credit development and ownership to Vin, "Vin's Atelier".
+
+- Code MIT, data CC BY 4.0 built from Wikidata (CC0). No OpenStreetMap data (would bring ODbL share-alike). Don't add another data source without checking its licence.
+- Real data only: never hand-type stations, coordinates or dates. Data comes from `npm run data:fetch` + `npm run data:build`; corrections go in `data/source/overrides.json` with a source.
+- Travel and interchange times are model estimates (`docs/data.md`); keep them labelled as such.
+- Verify before pushing: `npm run typecheck && npm run lint && npm test && npm run build && node scripts/validate-data.mjs`.
+- Commits only as `vincentwesley <221810966+vincentwesley@users.noreply.github.com>`. Work on a `claude/...` branch, open a PR, don't merge. No automerge workflow in this repo.
+- Publishing to npm is Vin's step (his token, his yes). Never publish.
+
+## Done when
+Published on npm with every MRT and LRT station (codes, lines, coordinates, opening date), a tested shortest-route function and a README with usage examples. Once met, the project is finished: only fix real bugs.
+
+## Progress notes (every session)
+Before a session ends, update `docs/next-session.md` (Status section at the top: Status, Updated, This session, Next step, Waiting on Vin) and commit it with the session's work.
