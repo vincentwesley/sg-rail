@@ -5,7 +5,7 @@
 - Updated: 2026-12-11
 - This session: set up the package (TypeScript, Vitest, ESLint, CI, MIT code + CC BY 4.0 data licences, SECURITY, README), the Wikidata data pipeline, routing/stops/nearest helpers, the LTA station-count check, and tests (34 passing). No station data yet: this cloud session cannot reach Wikidata, OSM, LTA or data.gov.sg.
 - Next step: generate the station data (`npm run data:fetch && npm run data:build`) on a machine that can reach query.wikidata.org, review the printed link report, fix with sourced overrides, commit the data.
-- Waiting on Vin: run the data fetch on your PC (or get query.wikidata.org allowed for cloud sessions); later, the npm publish steps below.
+- Waiting on Vin: run the Windows steps below to fetch the data, check it against LTA and push it; later, publish to npm.
 
 ## Before anything
 - Read `CLAUDE.md` (safety rules + project rules). Check open PRs and branches; Vin's main account may touch this repo.
@@ -29,12 +29,26 @@
 - Interchange times are a flat 5-minute estimate until sourced overrides are added.
 
 ## Waiting on Vin
-1. **Generate the data** (blocked here): on your PC, in this repo on branch `claude/project-thread-1s9rm5`:
-   `npm ci --ignore-scripts && npm run data:fetch && npm run data:build`
-   Then commit `data/` and push, or hand the printed report to a session that can review it. Risk if skipped: package can't ship.
-2. **LTA check:** download "Train Station Codes and Chinese Names" from LTA DataMall and run `npm run check:lta -- <file>`; it fails if LTA lists stations sg-rail lacks.
-3. **Publish to npm** (your token, your yes; after 1 and 2 pass):
+1. **Generate the data on your Windows PC** (blocked in cloud sessions; takes a few minutes). In PowerShell:
+   1. Install Node.js 24 LTS (nodejs.org) and Git if you don't have them. Check with `node -v` (should say v24).
+   2. Get the PR branch:
+      `git clone https://github.com/vincentwesley/sg-rail.git` then `cd sg-rail` then `git checkout claude/project-thread-1s9rm5`
+      (already cloned? `git fetch` then `git checkout claude/project-thread-1s9rm5` then `git pull`)
+   3. `npm ci --ignore-scripts`
+   4. `npm run data:fetch` (downloads station records from Wikidata into `data/source/`)
+   5. `npm run data:build` (writes `data/*.json` and the GeoJSON). If it ends with "Not written", stop and paste the whole output to Claude.
+   6. `npm test` (the real-data tests now run; all should pass)
+2. **LTA check** (same window):
+   1. Go to datamall.lta.gov.sg, Static Datasets, and download "Train Station Codes and Chinese Names". Unzip it somewhere outside the repo, e.g. your Downloads folder.
+   2. `node scripts/check-lta.mjs "C:\Users\<you>\Downloads\<file>.xls"`
+      It ends with "up to date" when sg-rail has every station LTA lists. If it says "behind", paste the output to Claude instead of committing.
+3. **Commit and push the data** (only after steps 1 and 2 pass):
+   1. `git config user.name vincentwesley`
+   2. `git config user.email 221810966+vincentwesley@users.noreply.github.com`
+   3. `git add data` then `git commit -m "Generate station data from Wikidata"` then `git push`
+   CI then runs on PR #1 with the real data. Don't commit the LTA file.
+4. **Publish to npm** (your token, your yes; after 1 and 2 pass):
    1. `npm login` (account with 2FA on).
    2. `npm view sg-rail` should still say 404 (name was free on 2026-12-11).
    3. `npm publish --access public` from a clean checkout of `main` (runs checks and data validation first).
-4. **Data licence default:** I picked CC BY 4.0 for `data/` (credits Vin's Atelier; Wikidata input is CC0, so this is allowed). Say if you'd rather use CC0.
+5. **Data licence default:** I picked CC BY 4.0 for `data/` (credits Vin's Atelier; Wikidata input is CC0, so this is allowed). Say if you'd rather use CC0.
