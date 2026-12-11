@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+test-results/
+*.tgz
+.env*
+!.env.example
+.dev.vars
+*.db
+.DS_Store
+# Raw downloads you pass to check:lta stay local (LTA DataMall terms; see README).
+lta/
